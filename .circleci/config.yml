@@ -53,18 +53,11 @@ jobs:
       CIRCLE_TEST_REPORTS: '~/test-reports'
       LC_ALL: 'en_US.UTF-8'
       LANG: 'en_US.UTF-8'
-      ORB_VAL_RUBY_VERSION: << parameters.ruby_version >>
     shell: '/bin/bash --login -eo pipefail'
     steps:
       - *cache_restore_git
       - checkout
       - *cache_save_git
-      - run:
-          name: troubleshoot switch-ruby
-          command: |
-            env
-            pwd
-            sh .circleci/scripts/switch-ruby
       - macos/switch-ruby:
           version: << parameters.ruby_version >>
       - run:
