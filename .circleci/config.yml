@@ -62,7 +62,9 @@ jobs:
       - run:
           name: troubleshoot switch-ruby
           command: |
-            sh ~/.circleci/scripts/switch-ruby
+            env
+            pwd
+            sh .circleci/scripts/switch-ruby
       - macos/switch-ruby:
           version: << parameters.ruby_version >>
       - run:
