@@ -75,7 +75,11 @@ jobs:
           name: Setup Build
           command: |
             mkdir -p ~/test-reports
-      - ruby/install-deps
+      - ruby/install-deps:
+          # Bump the cache key to evict older caches that may hold gem versions no
+          # longer in Gemfile.lock, then keep future caches clean of such leftovers.
+          key: gems-v2
+          clean-bundle: true
       - run:
           name: Check PR Metadata
           command: bundle exec danger || echo "danger failed"
